@@ -2,131 +2,189 @@
 
 # Timtamz Onchain Detective
 
-A read-only blockchain investigation notebook, designed to help people understand public transactions and addresses without connecting a wallet, signing anything, or moving funds.
+**Every transaction tells a story. Find out what really happened.**
 
-**v1.1.0 · January 1, 2027 · Live**
+Why did a transaction fail? Where did the assets move? What does a token approval actually mean?
 
-- [Timtamz Onchain](https://timtamz-onchain.vercel.app/)
-- [Timtamz Website](https://timtamz.vercel.app/)
-- [Network Guide](https://timtamz-network.vercel.app/)
-- [Devtools](https://timtamz-devtools.vercel.app/)
-- [Journal](https://timtamz-journal.vercel.app/)
+Timtamz Onchain Detective is a read-only blockchain investigation notebook for exploring public transactions and addresses. Inspect real blockchain data, try a fictional case, and keep your observations in a personal casebook. No account, wallet connection, signature, approval, or transfer is required.
+
+[**Open Timtamz Onchain Detective**](https://timtamz-onchain.vercel.app) · [Start investigating](#start-investigating) · [Features](#features) · [Network coverage](#network-coverage) · [Privacy](#privacy-and-safety) · [Maintenance](#maintenance)
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Purpose | Understand a public address or transaction before trusting it |
-| Mode | Read-only. No wallet connection, no signing, no approvals, no transfers |
-| EVM coverage | 37 ready-to-select presets, 2,994 registry records |
-| Native chains | Solana and Bitcoin, mainnet and test networks |
-| Practice | 148 clearly marked fictional cases |
-| Casebook | Notes saved locally in the browser, exportable as JSON and Markdown |
-| Privacy | No account, no API key, no seed phrase ever asked |
-
-Every transaction tells a story. This notebook is for finding out what really happened, from the evidence: status, sender and receiver, value, gas and fees, event logs, and the observations that should make you slow down.
+| Access | Read-only public data; no wallet connection or signing |
+| EVM presets | 37 configured networks: 18 mainnets and 19 testnets |
+| EVM registry | 2,994 bundled community chain-ID records |
+| Native chains | Solana and Bitcoin across seven network environments |
+| Practice | 148 fictional cases: four examples per initial EVM preset |
+| My Casebook | EVM transaction notes saved in the browser, with JSON and Markdown exports |
+| Field Guide | Short explanations of transaction evidence, fees, approvals and verification |
 
 ## Start investigating
 
-1. Choose the network where you want to search.
-2. Enter a public wallet or contract address, transaction hash, or supported explorer URL.
-3. Select **Search**. A recognized explorer URL selects its configured network automatically.
-4. Read the address overview or transaction evidence. Use **View in explorer** for the full external record and indexed history.
+1. Open [Timtamz Onchain Detective](https://timtamz-onchain.vercel.app) and choose the network you want to search.
+2. Paste a **public wallet or contract address**, transaction hash, or supported explorer link. Recognized explorer URLs select the corresponding configured network automatically; otherwise, choose the network yourself.
+3. Select **Search**. The notebook displays the address overview or transaction evidence returned by the selected public endpoint.
+4. Use the explorer link to cross-check the record, review the evidence, and save your observations to My Casebook for an EVM transaction.
 
-The initial view is live search. **Try practice cases** opens clearly marked fictional examples with no transaction query. Native chains have a dedicated view for raw Solana and Bitcoin identifiers; supported native explorer URLs also work from the main search.
+Live search is the opening view. If you are learning rather than checking a real transaction, select **Try practice cases**, choose a network, then open one of the clearly marked fictional examples. Raw Solana and Bitcoin identifiers have their own **Native chains** view; supported native explorer URLs also work from the main search.
+
+## Features
 
 ### Address overview
 
-- Native balance and source timestamp.
-- EVM account nonce and whether bytecode is present; these do not establish ownership, contract safety or complete transaction counts.
-- Solana confirmed native SOL balance; Bitcoin confirmed address balance, transaction count and unconfirmed net change as reported by the explorer API.
-- Copy address, network and provider information, direct explorer history link.
-- Token portfolios, NFT holdings and complete indexed address histories are **not** reconstructed by this app. The external explorer provides those views when available.
-
-### Transaction evidence
-
-Overview, evidence trail (top-level receipt only), calldata selector hints, event logs, gas & fees, observations and bounded raw evidence. A successful status does not establish trust. Internal traces, complete balance deltas, token metadata, verified ABIs and audit verdicts are outside the current scope.
-
-### Other notebook pages
-
-| Page | Purpose |
+| Network family | What the address overview displays |
 | --- | --- |
-| Investigate | Live address or transaction search; optional clearly marked practice cases |
-| Networks | Search, filter and configure EVM networks by chain ID |
-| Native chains | Solana signatures and accounts, Bitcoin TXIDs and addresses |
-| My Casebook | Save EVM transaction notes locally; export JSON and Markdown |
-| Field Guide | Learn status, token events, approvals, gas and verification |
+| EVM | Native asset balance, account nonce, whether bytecode is present, chain ID, network type and data provider |
+| Solana | Confirmed native SOL balance, slot and data provider |
+| Bitcoin | Confirmed address balance, confirmed transaction count, unconfirmed net change and data provider, as reported by the explorer API |
 
-## Coverage
+Copy the public address, see when the data was checked, or open its history in the configured explorer. An account nonce is not a complete transaction count. Bytecode presence does not prove ownership or safety. Token portfolios, NFT holdings and complete indexed address histories are not reconstructed by the notebook.
 
-The bundled Ethereum Lists community catalog contains **2,994** chain-ID records. The live feed is refreshed when available, with cached/bundled fallback. Registry membership is not proof that a chain is active, supported by a live working RPC, or safe. Deprecated records are reference-only.
+### EVM transaction evidence
 
-The initial configuration contains **37** EVM presets (18 mainnet and 19 testnet) and **148** fictional examples, with additional locally configured networks possible. Presets use public endpoint URLs and network documentation references. Each endpoint can fail or rate-limit; custom endpoints are user-configured, not independently verified.
+| View | What to look for |
+| --- | --- |
+| Overview | Transaction status, sender and destination, value, block and confirmation context |
+| Evidence trail | Top-level receipt timeline, from submission to execution, emitted logs and fee accounting |
+| Calldata | Recognized function selector hints and selected arguments |
+| Event logs | ERC-20, ERC-721 and ERC-1155-shaped transfers and approvals; unknown events remain raw |
+| Gas & fees | Gas used, limit, price, execution fee and separately reported additional fee fields |
+| Observations | Evidence-based points to review, not a trust score or safety verdict |
+| Raw evidence | Bounded response preview and JSON export |
 
-| Native family | Environments |
+A successful status confirms reported execution, not that a contract or recipient is trustworthy. The evidence trail is derived from the top-level receipt; it is not a trace of internal calls. Token amounts may be raw base units, and selectors or event signatures alone do not establish a verified ABI.
+
+### Native transactions
+
+- **Solana:** Inspect a transaction signature, slot, reported fee, instructions and available response metadata.
+- **Bitcoin:** Inspect a TXID, reported confirmation status, inputs, outputs and fee. Output totals may include change and do not necessarily equal the amount paid to another party.
+
+Both views provide a direct explorer link and a JSON export of bounded transaction evidence. Solana checks the selected cluster before lookup; public providers may limit older transaction history.
+
+### Practice cases
+
+Each of the 37 initial EVM presets includes four fictional cases, for a total of 148 examples:
+
+| Case | Lesson |
+| --- | --- |
+| Send coins | Separate native value from the execution fee |
+| Send a token | A token transfer can appear in an event even when native value is zero |
+| Approve a token | An allowance may permit future spending without transferring tokens immediately |
+| Failed transaction | A reverted call may still consume gas |
+
+Practice data is clearly marked, does not query a transaction, and is not a record of actual funds or activity.
+
+### My Casebook and Field Guide
+
+Save EVM transaction observations and evidence snapshots in My Casebook, reopen or remove saved cases, and export a case as JSON or a Markdown report. Notes remain in your browser rather than a shared account.
+
+The Field Guide explains receipt status, native value and token events, approvals, gas fees, and why evidence must be verified in context. It complements the beginner lessons and simulations in [Timtamz Network Guide](https://timtamz-network.vercel.app).
+
+## Network coverage
+
+### Configured EVM presets
+
+The initial directory contains 37 ready-to-select presets with network information, public RPC endpoints and explorer references. Mainnet and testnet are kept distinct.
+
+| Ecosystem | Mainnet | Testnet |
+| --- | --- | --- |
+| Ethereum | Ethereum Mainnet | Ethereum Sepolia |
+| Base | Base Mainnet | Base Sepolia |
+| Arbitrum | Arbitrum One | Arbitrum Sepolia |
+| OP | OP Mainnet | OP Sepolia |
+| Polygon | Polygon PoS | Polygon Amoy |
+| BNB Chain | BNB Smart Chain | BNB Chain Testnet |
+| Avalanche | Avalanche C-Chain | Avalanche Fuji |
+| Linea | Linea | Linea Sepolia |
+| GIWA | None configured | GIWA Sepolia |
+| Unichain | Unichain Mainnet | Unichain Sepolia |
+| Ink | Ink Mainnet | Ink Sepolia |
+| Soneium | Soneium Mainnet | Soneium Minato |
+| Gnosis | Gnosis Mainnet | Gnosis Chiado |
+| Celo | Celo Mainnet | Celo Sepolia |
+| Berachain | Berachain Mainnet | Berachain Bepolia |
+| Sonic | Sonic Mainnet | Sonic Testnet |
+| Sei | Sei Mainnet | Sei Testnet |
+| Abstract | Abstract Mainnet | Abstract Testnet |
+| Monad | Monad Mainnet | Monad Testnet |
+
+### Community registry
+
+The bundled snapshot contains **2,994 chain-ID records** from [Ethereum Lists](https://github.com/ethereum-lists/chains). The directory supports search by name or chain ID, filtering by network type and configuration source, and user-configured public HTTPS RPC endpoints. The [community feed](https://chainid.network/chains.json) refreshes when available, with cached and bundled fallback.
+
+A registry record is not a verified, ready-to-use RPC. Community entries may be retired, unclassified or unreachable. Deprecated records are reference-only. The configured preset count and live registry count are separate because locally added networks and refreshed community data may change them.
+
+### Native networks
+
+| Family | Configured environments |
 | --- | --- |
 | Solana | Mainnet, Devnet, Testnet |
 | Bitcoin | Mainnet, Testnet3, Testnet4, Signet |
 
-Other non-EVM families are not implemented by this version. A raw address cannot reliably identify its blockchain; choose the network manually. Supported explorer URLs are matched against configured HTTPS host and path, never used as arbitrary RPC destinations.
+These are distinct adapters rather than EVM networks. Other non-EVM families are outside the current coverage.
 
-## Safety boundaries
+## Page guide
 
-- A successful transaction status does not establish trust. Read the evidence, not just the badge.
-- An address overview shows a point-in-time provider response: balance, nonce, bytecode presence. It does not prove ownership, contract safety, or a complete history.
-- Public endpoints receive the identifier you search and may see your IP address. Never paste a private key or seed phrase, including strings that resemble a transaction hash.
-- A custom RPC or explorer is user-selected. Configuring one is not a trust endorsement.
-- Registry membership is not proof that a chain is active, reachable, or safe.
-
-## Verification
-
-This release was checked before publishing: 33 of 33 automated tests passing, the static asset check passing, desktop and mobile layouts rendered and inspected, and the live site answering with its security headers in place. The audit notes live in `docs/AUDIT.md`.
-
-## Repository guide
-
-```
-dist/
-  index.html              Notebook structure and controls
-  detective.css           Full-width responsive notebook design
-  detective-app.mjs        EVM UI, registry, casebook and search
-  detective-core.mjs       Strict read-only RPC, receipts and decoding
-  address-core.mjs         EVM, Solana and Bitcoin address adapters
-  address-view.mjs         Shared escaped address overview renderer
-  explorer-links.mjs       Network-aware transaction/address link parser
-  native-core.mjs          Solana and Bitcoin transaction adapters
-  native-ui.mjs            Native investigation interface
-  network-config.mjs       Public HTTPS and custom configuration validation
-  registry-sync.mjs        Community registry sync, cache and fallback
-  chain-catalog.mjs        Bundled registry snapshot loader
-  chain-catalog-*.mjs      Registry snapshot, split into 10 parts
-  safety.mjs               Request budgets, caching and response limits
-  *.woff2 / *.webp / *.png Local fonts, character and favicon
-  *-LICENSE.txt            Third-party notices
-assets/
-  notebook.svg             Animated Timtamz Onchain README hero
-scripts/
-  verify.mjs               Static asset/reference checks
-  serve.mjs                Local-only static server
-tests/                     Dependency-free Node test suites
-docs/
-  AUDIT.md                 Verified findings and remaining release gates
-package.json               Local commands and release metadata
-vercel.json                Static output and response headers
-```
+| Page | Purpose |
+| --- | --- |
+| Investigate | Search a public address, transaction hash or supported explorer link; switch to fictional practice cases when learning |
+| Networks | Browse configured EVM presets and the community catalog; search, filter or configure a network |
+| Native chains | Inspect Solana addresses and signatures or Bitcoin addresses and TXIDs |
+| My Casebook | Revisit locally saved EVM transaction observations |
+| Field Guide | Learn what the evidence does and does not tell you |
 
 ## Privacy and safety
 
-- Read-only RPC allowlists; requests never sign, transfer, approve or ask for seed phrases.
-- Public endpoints receive the query identifier and may see the visitor's IP address. Never paste private keys or secrets, including strings that resemble transaction hashes.
-- Chain ID or Solana genesis checks precede lookups. A result is a point-in-time provider response, not an independent security audit.
-- Casebook and custom network settings remain in browser storage; saved cases can be removed or exported.
-- Per-tab request gating, bounded payloads, paginated evidence, caching and background refresh limits reduce client and provider load. No global cross-user quota is enforced by this static build.
-- Static CSP is present in HTML, and the live site serves stricter response headers on top of it.
+- **Read-only.** The RPC allowlists permit public data reads, not signing, approvals, fund transfers or wallet connection. No API key, password or recovery phrase is requested. Never paste a private key, even if it looks like a transaction hash.
+- **Provider visibility.** During a live lookup the selected public RPC or explorer API receives the public identifier and may see your IP address. Public endpoints may rate-limit, block browser requests or return incomplete historical data.
+- **Network verification.** EVM chain-ID and Solana genesis-hash checks verify the endpoint's reported network before lookup. A custom RPC or explorer is user-selected and not an independent endorsement.
+- **Browser storage.** Casebook notes, saved snapshots, custom networks and registry cache are stored locally. Clearing browser storage may remove them; export important evidence first.
+- **Performance safeguards.** Per-tab request budgets limit each provider origin to 36 requests per minute and three concurrent requests. Response sizes are bounded, evidence is paginated, cache requests are deduplicated, and receipt refresh intervals adapt to the case. These are not shared cross-user capacity guarantees.
+- **Evidence, not an audit.** A reported balance, status, event or selector is a point-in-time provider response. None proves real-world identity, ownership, legitimacy or contract safety.
+
+## Verification
+
+The repository includes dependency-free Node regression tests for the registry, EVM and native reads, address lookups, explorer links, rendering safety, request bounds and cache behavior. See the [audit notes](./docs/AUDIT.md) for the recorded checks and their limitations.
+
+## Repository guide
+
+| Path | Responsibility |
+| --- | --- |
+| [dist/index.html](./dist/index.html) | Notebook page structure, navigation, search and practice controls |
+| [dist/detective.css](./dist/detective.css) | Responsive cream-and-blue notebook styles, animations and reduced motion |
+| [dist/detective-app.mjs](./dist/detective-app.mjs) | EVM interface, 37 network presets, fictional cases, registry and casebook |
+| [dist/detective-core.mjs](./dist/detective-core.mjs) | Read-only EVM RPC allowlist, receipt analysis and decoding |
+| [dist/address-core.mjs](./dist/address-core.mjs) · [dist/address-view.mjs](./dist/address-view.mjs) | Public address adapters and shared address overview |
+| [dist/native-core.mjs](./dist/native-core.mjs) · [dist/native-ui.mjs](./dist/native-ui.mjs) | Solana and Bitcoin adapters and native investigation view |
+| [dist/explorer-links.mjs](./dist/explorer-links.mjs) | Network-aware transaction and address URL validation |
+| [dist/network-config.mjs](./dist/network-config.mjs) | Custom network and public HTTPS endpoint validation |
+| [dist/registry-sync.mjs](./dist/registry-sync.mjs) · [dist/chain-catalog.mjs](./dist/chain-catalog.mjs) · `dist/chain-catalog-0.mjs` through `dist/chain-catalog-9.mjs` | Registry refresh, cache, bundled snapshot loader and ten data parts |
+| [dist/safety.mjs](./dist/safety.mjs) | Request gating, bounded responses, pagination and refresh policies |
+| [assets/notebook.svg](./assets/notebook.svg) · [dist/tim.webp](./dist/tim.webp) · [dist/favicon.png](./dist/favicon.png) | Animated README hero, original character and favicon |
+| [tests/](./tests/) · [scripts/verify.mjs](./scripts/verify.mjs) | Regression tests and static asset/reference verification |
+| [docs/AUDIT.md](./docs/AUDIT.md) | Recorded audit findings and release limitations |
 
 ## Maintenance
 
-Update network presets in `dist/detective-app.mjs` only after checking official documentation; retain source and review date. The community catalog source is [Ethereum Lists](https://github.com/ethereum-lists/chains) and the feed is [chainid.network](https://chainid.network/chains.json). Preserve its MIT notice when updating the bundled snapshot. Run all tests and verify the actual affected browser flow before sharing a release.
+- **Update a preset.** Check official network documentation before editing `dist/detective-app.mjs`. Preserve the chain ID, network type, public endpoint, explorer, currency, source and review date.
+- **Refresh the catalog.** Keep the bundled snapshot and its ten parts consistent with the community registry. Preserve the original MIT notice and treat deprecated or unsupported records as reference-only.
+- **Change transaction or address handling.** Keep the read-only method allowlists, input validation, chain or cluster checks and bounded responses. Add a focused regression test and check the affected browser flow.
+- **Update practice or education.** Keep examples fictional, label them clearly, and do not infer missing onchain data or imply audit results.
+- **Review changes.** Check search, network selection, casebook persistence, error states and narrow/wide layout. Report reproducible issues with public or fictional sample data, never a private key.
 
-## Attribution
+## More from Timtamz
 
-Original Timtamz character artwork and branding belong to their owner. The included Nunito and Caveat fonts retain their SIL Open Font License notices; the community catalog retains its original MIT notice. No project-wide open-source license is asserted.
+[Website](https://timtamz.vercel.app) · [Journal](https://timtamz-journal.vercel.app) · [Network Guide](https://timtamz-network.vercel.app) · [DevTools](https://timtaamz-devtools.vercel.app/) · [Mint Notes](https://timtamz-mint.vercel.app) · [GitHub profile](https://github.com/timtaamz)
+
+## Artwork and credits
+
+Original Timtamz character artwork and branding belong to their owner. The animated notebook hero is part of the Timtamz project identity.
+
+- The bundled [Ethereum Lists registry](https://github.com/ethereum-lists/chains) retains its [MIT notice](./dist/CHAIN-REGISTRY-LICENSE.txt).
+- [Nunito](./dist/Nunito-LICENSE.txt) and [Caveat](./dist/Caveat-LICENSE.txt) are included under their respective SIL Open Font License notices.
+
+No project-wide open-source license is asserted.
