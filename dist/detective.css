@@ -1,18 +1,3 @@
-@font-face {
-  font-family: Nunito;
-  src: url(nunito-latin-600-normal.woff2);
-  font-weight: 600;
-}
-@font-face {
-  font-family: Nunito;
-  src: url(nunito-latin-900-normal.woff2);
-  font-weight: 900;
-}
-@font-face {
-  font-family: Caveat;
-  src: url(caveat-latin-700-normal.woff2);
-  font-weight: 700;
-}
 :root {
   --ink: #253a50;
   --blue: #2e618b;
@@ -37,7 +22,7 @@ body {
   background-size: 24px 24px;
   color: var(--ink);
   font:
-    600 16px/1.55 Nunito,
+    600 16px/1.55 "DM Sans",
     system-ui,
     sans-serif;
   overflow-wrap: anywhere;
@@ -489,7 +474,7 @@ button:active {
   overflow-wrap: anywhere;
 }
 .tiny {
-  font: 900 12px Nunito;
+  font: 900 12px "DM Sans";
   border: 1px solid #8195a6;
   background: #fffdf3;
   padding: 4px 8px;
@@ -1865,7 +1850,7 @@ pre {
   padding: 5px 6px;
   border-radius: 3px;
   font:
-    900 10px Nunito,
+    900 10px "DM Sans",
     sans-serif;
   color: #2e618b;
   letter-spacing: 0.08em;
@@ -1885,7 +1870,7 @@ pre {
 .dossier-paper strong {
   display: block;
   font:
-    900 23px/1.1 Nunito,
+    900 23px/1.1 "DM Sans",
     sans-serif;
   letter-spacing: -0.04em;
   color: var(--ink);
@@ -2437,3 +2422,4 @@ pre {
     overflow-wrap: anywhere;
   }
 }
+

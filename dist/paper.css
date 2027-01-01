@@ -1,0 +1,4 @@
+@import url('/fonts.css');@font-face{font-family:Pen;src:url('/Caveat_700Bold.ttf')}@font-face{font-family:Caveat;src:url('/Caveat_700Bold.ttf')}
+body{font-family:'DM Sans',sans-serif}h1,h2,h3,.brand{font-family:Fredoka,sans-serif}body .proof{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#294431;color:#fffdf2;font:600 14px/1.4 'DM Sans',sans-serif;padding:10px 4%;position:relative;z-index:3}body .proof a{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin:24px 0}.samples details{background:#fffdf6;color:#24382b;border:1px solid #abb8a2;border-radius:14px;padding:20px;box-shadow:0 3px #c7d1bd}.samples summary{cursor:pointer;font:600 21px Fredoka,sans-serif}.samples p{font:16px/1.6 'DM Sans',sans-serif}
+@media(max-width:650px){body .proof{font-size:12px}.proof a{flex-shrink:0}}

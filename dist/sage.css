@@ -1,0 +1,6 @@
+@import url("/type.css");
+:root{--sage:#47634e;--blue:#395d48;--tt-sheet:#fffdf6;--tt-leaf:#e2ead9}
+@supports ((mask-image:url("portrait-mask.png")) or (-webkit-mask-image:url("portrait-mask.png"))){.hero img[src="tim.webp"]{border:none!important;outline:none!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;object-fit:contain;aspect-ratio:1;-webkit-mask:url("portrait-mask.png") center/contain no-repeat;mask:url("portrait-mask.png") center/contain no-repeat}}
+.hero .script{color:#365c43}.dossier-image img{object-fit:contain}.investigation-start{border-radius:17px;box-shadow:3px 4px #354638}.nav .active{background:#dfead7;color:#213c29}
+:focus-visible{outline:3px solid #b87d24;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
