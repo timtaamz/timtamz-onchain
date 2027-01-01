@@ -11,8 +11,21 @@
     <title>Timtamz • Onchain Detective</title>
     <meta
       name="description"
-      content="An interactive demonstration of a read-only transaction detective notebook."
+      content="Timtamz Onchain Detective: read-only address and transaction investigation across EVM, Solana, and Bitcoin. No wallet connection, no signatures, just the evidence."
     />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://timtamz-onchain.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Timtamz" />
+    <meta property="og:title" content="Timtamz • Onchain Detective" />
+    <meta property="og:description" content="Read-only address and transaction investigation across EVM, Solana, and Bitcoin. Evidence over guesses." />
+    <meta property="og:url" content="https://timtamz-onchain.vercel.app/" />
+    <meta property="og:image" content="https://timtamz-onchain.vercel.app/clear.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Timtamz • Onchain Detective" />
+    <meta name="twitter:description" content="Read-only address and transaction investigation across EVM, Solana, and Bitcoin. Evidence over guesses." />
+    <meta name="twitter:image" content="https://timtamz-onchain.vercel.app/clear.png" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" href="clear.png" type="image/png"><link rel="apple-touch-icon" href="clear.png">
     <link rel="stylesheet" href="detective.css" />
   <link rel="stylesheet" href="sage.css"></head>
@@ -79,7 +92,7 @@
               <label for="network" class="step-label"><b>1</b> Network</label
               ><select id="network"></select>
               <p class="sub network-explain">
-                Choose the chain you want to search.
+                Optional. Leave on Auto-detect, or choose the chain you want to search.
               </p>
               <div class="network-shortcuts">
                 <button type="button" class="browse-link" data-page="networks">
@@ -121,9 +134,13 @@
                 /><button class="action" type="submit">Search</button>
               </div>
               <p id="hashHelp" class="sub">
-                Paste an address, Tx Hash, or explorer URL. Supported URLs
-                select the network automatically. Never enter private keys.
+                Paste an address, Tx Hash, or explorer URL. Auto-detect reads explorer links, Solana and Bitcoin addresses, and probes mainnets for a transaction hash. Never enter private keys.
               </p>
+              <div class="examples" aria-label="Example searches">
+                <button type="button" class="chip" data-example="0x0000000000000000000000000000000000000000">Try a burn address</button>
+                <button type="button" class="chip" data-example="0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045">Try Vitalik's address</button>
+              </div>
+              <div id="searchHistory" class="examples" aria-label="Recent searches" hidden></div>
               <div class="explorer-actions">
                 <a
                   class="secondary explorer-button"
@@ -732,7 +749,7 @@
         <span>Timtamz • Explore, investigate, learn.</span
         ><span
           >Read-only blockchain research ·
-          <a href="https://timtamz-notebook-26.choicecapybara8192.chatgpt.site/" target="_blank" rel="noopener"
+          <a href="https://timtamz.vercel.app/" target="_blank" rel="noopener"
             >Timtamz notebook</a
           ></span
         >

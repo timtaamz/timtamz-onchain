@@ -794,9 +794,9 @@ async function syncRegistry(force = false) {
       } catch {}
     }
     registryState = registry.length
-      ? "Registry unavailable · using " +
+      ? "Catalog update failed · using " +
         (registryChecked ? "last successful cache" : "bundled snapshot")
-      : "Registry unavailable · configured networks only";
+      : "Catalog update failed · configured networks only, tap Refresh registry to retry";
   } finally {
     registryBusy = false;
     updateCoverage();
@@ -1468,7 +1468,9 @@ function renderEvidence() {
 const PAGE_SIZE = 36;
 function refreshNetworkOptions(selected) {
   const old = selected || $("#network").value || "84532";
-  $("#network").innerHTML = ["Mainnet", "Testnet", "Unclassified"]
+  $("#network").innerHTML =
+    '<option value="auto">Auto-detect network</option>' +
+    ["Mainnet", "Testnet", "Unclassified"]
     .map((type) => {
       const list = networks.filter((n) => n.type === type);
       return list.length
@@ -1961,6 +1963,40 @@ document.addEventListener("click", async (e) => {
     }
   }
 });
+
+const HISTORY_KEY = "timtamz-detective-history";
+function readHistory() {
+  try {
+    const x = JSON.parse(storage?.getItem(HISTORY_KEY) || "[]");
+    return Array.isArray(x) ? x.filter((v) => typeof v === "string").slice(0, 5) : [];
+  } catch { return []; }
+}
+function renderHistory() {
+  const box = $("#searchHistory"), items = readHistory();
+  box.hidden = !items.length;
+  box.innerHTML = items.length
+    ? '<span class="sub">Recent:</span>' + items.map((v) =>
+        '<button type="button" class="chip" data-history="' + escape(v) + '">' +
+        escape(v.length > 18 ? v.slice(0, 10) + "…" + v.slice(-6) : v) + "</button>").join("")
+    : "";
+  box.querySelectorAll("[data-history]").forEach((b) =>
+    b.addEventListener("click", () => { $("#hash").value = b.dataset.history; $("#lookup").requestSubmit(); }));
+}
+function pushHistory(v) {
+  try {
+    const items = [v, ...readHistory().filter((x) => x !== v)].slice(0, 5);
+    storage?.setItem(HISTORY_KEY, JSON.stringify(items));
+  } catch {}
+  renderHistory();
+}
+$$("[data-example]").forEach((b) =>
+  b.addEventListener("click", () => {
+    setMode("live", false);
+    $("#network").value = "auto";
+    $("#hash").value = b.dataset.example;
+    $("#lookup").requestSubmit();
+  }));
+renderHistory();
 $("#lookup").addEventListener("submit", async (e) => {
   e.preventDefault();
   stopReceiptRefresh();
@@ -1975,6 +2011,17 @@ $("#lookup").addEventListener("submit", async (e) => {
     $("#nativeLookup").requestSubmit();
     return;
   }
+  const rawInput = $("#hash").value.trim();
+  if (mode === "live" && (validSolanaAddress(rawInput) || validBitcoinAddress(rawInput))) {
+    selectPage("native");
+    $("#nativeNetwork").value = validBitcoinAddress(rawInput) ? "bitcoin-mainnet" : "solana-mainnet";
+    $("#nativeNetwork").dispatchEvent(new Event("change"));
+    $("#nativeHash").value = rawInput;
+    $("#nativeHash").dispatchEvent(new Event("input"));
+    pushHistory(rawInput);
+    $("#nativeLookup").requestSubmit();
+    return;
+  }
   let val;
   try {
     val = normalizeSearchInput();
@@ -1982,7 +2029,41 @@ $("#lookup").addEventListener("submit", async (e) => {
     $("#message").textContent = error.message;
     return;
   }
-  const n = networks.find((n) => String(n.id) === $("#network").value);
+  let n = networks.find((n) => String(n.id) === $("#network").value);
+  if (mode === "live" && !n) {
+    if (ADDRESS.test(val)) {
+      n = networks.find((x) => x.id === 1) || networks[0];
+      $("#network").value = String(n.id);
+      $("#message").textContent = "Address detected. Showing Ethereum Mainnet; pick another network to check the same address there.";
+    } else if (HASH.test(val)) {
+      const serial = ++requestToken;
+      setBusy(true);
+      $("#message").textContent = "Auto-detecting network across mainnets…";
+      try {
+        const found = await Promise.any(
+          networks.filter((x) => x.type === "Mainnet").map(async (x) => ({
+            network: x, result: await lookupTransaction(x, val),
+          })));
+        if (serial !== requestToken) return;
+        n = found.network;
+        $("#network").value = String(n.id);
+        const c = analyze(n, found.result.tx, found.result.receipt, found.result.head);
+        c.checkedAt = new Date().toISOString();
+        fixtures[c.id] = c;
+        pushHistory(val);
+        selectCase(c.id);
+        startReceiptRefresh();
+        toast("Network detected: " + n.name);
+      } catch {
+        if (serial === requestToken)
+          $("#message").textContent = "Transaction not found on the mainnets checked. Pick its network manually (testnets included) and search again.";
+      } finally {
+        if (serial === requestToken) setBusy(false);
+      }
+      return;
+    }
+  }
+  if (!n) n = networks[0];
   if (mode === "live" && ADDRESS.test(val)) {
     const request = ++requestToken;
     setBusy(true);
@@ -1994,6 +2075,7 @@ $("#lookup").addEventListener("submit", async (e) => {
       if (request !== requestToken) return;
       $("#hash").value = val;
       addressSnapshot = { ...c, chain: n.id };
+      pushHistory(val);
       renderAddress(c, n);
       $("#message").textContent = "";
       updateReceiptControls();
@@ -2039,6 +2121,7 @@ $("#lookup").addEventListener("submit", async (e) => {
     const c = analyze(n, tx, receipt, head);
     c.checkedAt = new Date().toISOString();
     fixtures[c.id] = c;
+    pushHistory(val);
     selectCase(c.id);
     startReceiptRefresh();
     toast("RPC evidence loaded");
@@ -2163,7 +2246,7 @@ $("#report").addEventListener("click", () => {
     "timtamz-report-" + c.chain + "-" + c.kind + ".md",
   );
 });
-refreshNetworkOptions("84532");
+refreshNetworkOptions("auto");
 $("#addCustom").addEventListener("click", () => openCustom());
 $("#closeCustom").addEventListener("click", () => {
   $("#customNetwork").hidden = true;
@@ -2259,6 +2342,8 @@ setInterval(() => {
 }, SYNC_INTERVAL);
 selectCase("1:transfer");
 setMode("live");
+$("#network").value = "auto";
+updateExplorerLinks();
 if ("requestIdleCallback" in window)
   requestIdleCallback(() => syncRegistry(), { timeout: 1500 });
 else setTimeout(() => syncRegistry(), 0);
