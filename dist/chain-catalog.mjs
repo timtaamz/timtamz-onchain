@@ -1,0 +1,12 @@
+import {part as p0} from "./chain-catalog-0.mjs";
+import {part as p1} from "./chain-catalog-1.mjs";
+import {part as p2} from "./chain-catalog-2.mjs";
+import {part as p3} from "./chain-catalog-3.mjs";
+import {part as p4} from "./chain-catalog-4.mjs";
+import {part as p5} from "./chain-catalog-5.mjs";
+import {part as p6} from "./chain-catalog-6.mjs";
+import {part as p7} from "./chain-catalog-7.mjs";
+import {part as p8} from "./chain-catalog-8.mjs";
+import {part as p9} from "./chain-catalog-9.mjs";
+export const REGISTRY_DATE="2027-01-01";
+export const registry=[...p0,...p1,...p2,...p3,...p4,...p5,...p6,...p7,...p8,...p9];

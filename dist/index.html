@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Timtamz • Onchain Detective</title>
+    <meta
+      name="description"
+      content="An interactive demonstration of a read-only transaction detective notebook."
+    />
+    <link rel="icon" href="favicon.png" />
+    <link rel="stylesheet" href="detective.css" />
+  </head>
+  <body>
+    <header>
+      <div class="top">
+        <div class="brand">
+          <img src="tim.webp" alt="Timtamz" />Timtamz <em>Onchain Detective</em>
+        </div>
+        <div class="status">
+          <span class="badge green">Read-only</span
+          ><span class="badge gold" id="modeBadge">Live lookup</span>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Notebook views">
+        <button class="active" data-page="investigate">Investigate</button
+        ><button data-page="networks">
+          Networks
+          <span class="nav-count" id="registryCount">2,994</span></button
+        ><button data-page="native">Native chains</button
+        ><button data-page="notebook">
+          My Casebook <span id="count">0</span></button
+        ><button data-page="learn">Field Guide</button>
+      </nav>
+    </header>
+    <main>
+      <div class="crumb">
+        <span>Timtamz / Onchain Detective</span
+        ><span>Multi-network desk • v1.1</span>
+      </div>
+      <section class="page" id="investigate">
+        <section class="panel investigation-start">
+          <div class="search-title">
+            <div>
+              <h2>Search blockchain</h2>
+              <p class="sub">
+                Paste a wallet or contract address, transaction hash, or
+                explorer link. No wallet connection needed.
+              </p>
+            </div>
+            <div class="buttonrow search-mode" aria-label="Lookup mode">
+              <button
+                type="button"
+                class="secondary"
+                data-mode="live"
+                aria-pressed="true"
+              >
+                Live search</button
+              ><button
+                type="button"
+                class="secondary"
+                data-mode="demo"
+                aria-pressed="false"
+              >
+                Try practice cases
+              </button>
+            </div>
+          </div>
+          <p id="modeHint" class="sub lookup-mode-hint">
+            Check actual blockchain data by hash or explorer link.
+          </p>
+          <form id="lookup" class="inputrow case-start-form">
+            <div class="field">
+              <label for="network" class="step-label"><b>1</b> Network</label
+              ><select id="network"></select>
+              <p class="sub network-explain">
+                Choose the chain you want to search.
+              </p>
+              <div class="network-shortcuts">
+                <button type="button" class="browse-link" data-page="networks">
+                  Find more networks (<span id="registryBrowseCount">2,994</span
+                  >)</button
+                ><button type="button" class="browse-link" data-page="native">
+                  Solana or Bitcoin?
+                </button>
+              </div>
+            </div>
+            <div class="practice-step" id="practiceStep" hidden>
+              <div class="step-label"><b>2</b> Pick an example</div>
+              <p class="sub">
+                Click any example to see how it works. No transaction ID needed.
+              </p>
+              <div class="examples" aria-label="Practice examples">
+                <button type="button" class="chip" data-case="transfer">
+                  Send coins</button
+                ><button type="button" class="chip" data-case="token">
+                  Send a token</button
+                ><button type="button" class="chip" data-case="approval">
+                  Approve a token</button
+                ><button type="button" class="chip" data-case="failed">
+                  Failed transaction
+                </button>
+              </div>
+            </div>
+            <div class="field live-hash" id="liveHashStep">
+              <label for="hash" class="step-label"
+                ><b>2</b> Address, transaction hash or explorer link</label
+              >
+              <div class="hash-action">
+                <input
+                  id="hash"
+                  placeholder="Wallet address, Tx Hash, or explorer URL"
+                  spellcheck="false"
+                  autocomplete="off"
+                  aria-describedby="hashHelp"
+                /><button class="action" type="submit">Search</button>
+              </div>
+              <p id="hashHelp" class="sub">
+                Paste an address, Tx Hash, or explorer URL. Supported URLs
+                select the network automatically. Never enter private keys.
+              </p>
+              <div class="explorer-actions">
+                <a
+                  class="secondary explorer-button"
+                  id="openExplorer"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  hidden
+                  >Open network explorer</a
+                ><a
+                  class="secondary explorer-button"
+                  id="checkExplorer"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  hidden
+                  >View transaction in explorer</a
+                ><span class="sub" id="explorerHint" aria-live="polite"></span>
+              </div>
+            </div>
+          </form>
+          <div class="notice" id="lookupNotice">
+            <span class="badge gold">PUBLIC DATA</span> This tool only reads
+            public blockchain data. It cannot send funds or sign transactions.
+          </div>
+          <details class="lookup-details" id="livePrivacy" hidden>
+            <summary>How is my search checked?</summary>
+            <p class="sub" id="liveProvider"></p>
+            <p class="sub">
+              The selected public provider receives your IP address and public
+              address or transaction hash. It may be busy, block browser
+              requests, or lack older data. A successful lookup does not mean a
+              transaction is safe. No wallet connection or signature is
+              required.
+            </p>
+          </details>
+          <p class="message" id="message" aria-live="polite"></p>
+        </section>
+        <div class="hero">
+          <div>
+            <div class="eyebrow hero-tag">
+              <span class="dot"></span> The onchain field notebook
+            </div>
+            <h1>
+              Every transaction tells a story.<span class="script"
+                >Find out what really happened.</span
+              >
+            </h1>
+            <p>
+              Explore transaction receipts, see where assets moved, and learn to
+              spot approvals and failed calls. No wallet connection. No
+              signatures. Just the evidence.
+            </p>
+            <div class="coverage">
+              <div class="coverage-major">
+                <b id="heroRegistryCount">2,994</b
+                ><span>EVM registry records</span>
+              </div>
+              <div>
+                <b id="configuredCount">37</b><span>Ready-to-select EVM</span>
+              </div>
+              <div><b>7</b><span>Native environments</span></div>
+              <div><b id="demoCount">148</b><span>Practice cases</span></div>
+            </div>
+            <div class="data-freshness">
+              <span class="dot"></span
+              ><span id="registryHeroStatus">Loading catalog…</span>
+            </div>
+          </div>
+          <figure
+            class="detective-dossier"
+            aria-label="Timtamz field investigator illustration"
+          >
+            <div class="dossier-back" aria-hidden="true"></div>
+            <div class="dossier-paper">
+              <div class="dossier-header">
+                <span>FIELD NOTEBOOK</span><span>READ-ONLY</span>
+              </div>
+              <div class="dossier-image">
+                <svg
+                  class="dossier-trail"
+                  viewBox="0 0 320 232"
+                  aria-hidden="true"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <g
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M24 50h49l34 27h54M218 48h47v38l27 22M24 170h33l37-38M240 155h30l22 24"
+                      stroke-dasharray="4 5"
+                    />
+                    <circle cx="24" cy="50" r="4" />
+                    <circle cx="218" cy="48" r="4" />
+                    <circle cx="24" cy="170" r="4" />
+                    <circle cx="292" cy="179" r="4" />
+                    <circle cx="265" cy="86" r="5" />
+                    <path
+                      d="M20 25h24m-24 5h14M280 30h20m-10-5v10M20 204h20m-10-5v10M280 204h20"
+                    />
+                  </g>
+                </svg>
+                <img
+                  src="tim.webp"
+                  alt="Original Timtamz character in a blue striped shirt"
+                />
+                <div class="dossier-index" aria-hidden="true">
+                  <span>TX</span><span class="dossier-line"></span
+                  ><span>LOG</span><span class="dossier-line"></span
+                  ><span>FEE</span>
+                </div>
+              </div>
+              <figcaption>
+                <div>
+                  <strong>Timtamz</strong
+                  ><small>ONCHAIN FIELD INVESTIGATOR</small>
+                </div>
+                <span class="dossier-stamp">Evidence<br />over guesses.</span>
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+        <section
+          class="panel address-result"
+          id="addressResult"
+          hidden
+          aria-live="polite"
+        ></section>
+        <section class="panel awaiting-case" id="awaitingCase" hidden>
+          <h2>Ready to inspect</h2>
+          <p>
+            Paste a public address, transaction hash, or supported explorer link
+            above, then select Search. Your results will appear here.
+          </p>
+          <p class="sub">
+            Nothing is sent or signed. This tool only reads public transaction
+            data.
+          </p>
+        </section>
+        <div class="results-intro" id="resultsIntro">
+          <b>How to read your results</b
+          ><span
+            >Start with <strong>Overview</strong> to see what happened, then
+            check <strong>Gas &amp; fees</strong> for the cost and
+            <strong>Observations</strong> for things to review. Success does not
+            mean the transaction is safe.</span
+          >
+        </div>
+        <div class="case-layout" id="caseLayout">
+          <aside class="sidebar" id="practiceSidebar">
+            <section class="panel">
+              <span class="eyebrow">Practice examples</span>
+              <h2>Try another example</h2>
+              <div class="case-list" id="caseList"></div>
+            </section>
+            <section class="panel">
+              <div class="hand">Detective's rule #01</div>
+              <p>
+                Success only means the transaction executed. It does not prove
+                the recipient, token, or contract is trustworthy.
+              </p>
+              <a
+                href="https://timtamz-network.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Learn the network basics ↗</a
+              >
+            </section>
+          </aside>
+          <section class="panel" aria-label="Transaction evidence">
+            <div id="result"></div>
+            <div id="receiptControls" class="refresh-strip" hidden>
+              <div>
+                <p id="receiptChecked" class="sub"></p>
+                <p id="receiptRefreshStatus" class="sub" aria-live="polite"></p>
+              </div>
+              <div class="refresh-actions">
+                <button id="refreshReceipt" class="secondary" type="button">
+                  Refresh now
+                </button>
+              </div>
+            </div>
+            <div class="tabs" aria-label="Evidence tabs">
+              <button class="active" data-tab="overview">Overview</button
+              ><button data-tab="trace">Evidence trail</button
+              ><button data-tab="method">Calldata</button
+              ><button data-tab="events">Event logs</button
+              ><button data-tab="gas">Gas & fees</button
+              ><button data-tab="risk">Observations</button
+              ><button data-tab="raw">Raw evidence</button>
+            </div>
+            <div class="evidence" id="evidence"></div>
+          </section>
+          <aside class="rightbar">
+            <section class="panel">
+              <span class="eyebrow">Field assessment</span>
+              <h2>What to check</h2>
+              <ul id="checks" class="checklist"></ul>
+              <p class="sub">Observations are not an audit or a guarantee.</p>
+            </section>
+            <section class="panel">
+              <div class="hand">My field notes</div>
+              <p class="sub">Write down what this receipt taught you.</p>
+              <textarea
+                class="notes"
+                id="notes"
+                maxlength="8000"
+                placeholder="My observations…"
+              ></textarea>
+              <div class="buttonrow">
+                <button class="action" id="save">Save case</button
+                ><button class="secondary" id="export">Export JSON</button
+                ><button class="secondary" id="report">Export report</button>
+              </div>
+              <p class="sub" id="savedStatus" aria-live="polite">
+                Stored locally in this browser.
+              </p>
+            </section>
+          </aside>
+        </div>
+      </section>
+      <section class="page" id="networks" hidden>
+        <div class="network-title">
+          <div>
+            <div class="eyebrow">Network atlas</div>
+            <h1>
+              Choose your network.<span class="script"
+                >Mainnet or testnet, one case at a time.</span
+              >
+            </h1>
+            <p>
+              Search the complete imported EVM chain-ID registry, use
+              documentation-reviewed presets, or configure a public RPC
+              yourself. Community records are not verified or guaranteed active;
+              deprecated records are reference-only.
+            </p>
+          </div>
+        </div>
+        <div class="panel atlas-intro">
+          <h2>Network registry</h2>
+          <p class="sub">
+            <span id="registryTotalText">2,994</span> records from the Ethereum
+            Lists community registry. Includes retired and incubating networks.
+            Mainnet/testnet labels for non-curated records are inferred from
+            names, or unclassified. Documentation-reviewed means configuration
+            was read in official docs; endpoint availability is not a guarantee.
+          </p>
+          <div class="registry-health">
+            <div>
+              <span class="eyebrow">REGISTRY DATA</span>
+              <p id="registrySyncStatus" role="status" class="sub">
+                Loading catalog…
+              </p>
+              <p class="sub">
+                <b id="mainCount">18</b> configured mainnets ·
+                <b id="testCount">19</b> configured testnets. This is not RPC
+                health or blockchain uptime.
+              </p>
+            </div>
+            <button id="registryRefresh" class="secondary">
+              Refresh registry
+            </button>
+          </div>
+          <div class="buttonrow atlas-buttons">
+            <button id="addCustom" type="button" class="action">
+              Add custom EVM network</button
+            ><a
+              class="secondary"
+              href="https://github.com/ethereum-lists/chains"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Registry source</a
+            ><a
+              class="secondary"
+              href="CHAIN-REGISTRY-LICENSE.txt"
+              target="_blank"
+              >Registry license</a
+            >
+          </div>
+        </div>
+        <div id="customNetwork" class="panel custom-panel" hidden>
+          <div class="casehead">
+            <div>
+              <h2>Configure a network</h2>
+              <p class="sub" id="customNote"></p>
+            </div>
+            <button id="closeCustom" class="tiny" type="button">Close</button>
+          </div>
+          <form id="customForm">
+            <div class="custom-fields">
+              <div class="field">
+                <label for="customName">Network name</label
+                ><input id="customName" required maxlength="100" />
+              </div>
+              <div class="field">
+                <label for="customId">Chain ID (decimal)</label
+                ><input id="customId" type="number" min="1" step="1" required />
+              </div>
+              <div class="field">
+                <label for="customType">Network type</label
+                ><select id="customType">
+                  <option>Mainnet</option>
+                  <option>Testnet</option>
+                  <option>Unclassified</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="customAsset">Native asset symbol</label
+                ><input id="customAsset" maxlength="20" required />
+              </div>
+              <div class="field">
+                <label for="customDecimals">Native asset decimals</label
+                ><input
+                  id="customDecimals"
+                  type="number"
+                  min="0"
+                  max="36"
+                  required
+                />
+              </div>
+              <div class="field rpc-field">
+                <label for="customRPC">Public HTTPS RPC URL (no API key)</label
+                ><input
+                  id="customRPC"
+                  type="url"
+                  required
+                  placeholder="https://…"
+                />
+              </div>
+              <div class="field rpc-field">
+                <label for="customExplorer"
+                  >Explorer base URL (optional; standard /tx/ path)</label
+                ><input
+                  id="customExplorer"
+                  type="url"
+                  placeholder="https://…"
+                />
+              </div>
+            </div>
+            <div id="candidateList" class="examples"></div>
+            <p class="sub">
+              Configuration is stored locally. The test sends an eth_chainId
+              request to the entered URL. Never enter secrets. Saving alone
+              sends no request.
+            </p>
+            <div class="buttonrow">
+              <button id="testCustom" type="button" class="secondary">
+                Test chain ID</button
+              ><button type="submit" class="action">Save and open</button>
+            </div>
+            <p id="customMessage" class="message" aria-live="polite"></p>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="network-controls">
+            <div class="field">
+              <label for="networkSearch">FIND A NETWORK</label
+              ><input
+                id="networkSearch"
+                placeholder="Name, ecosystem or chain ID"
+              />
+            </div>
+            <div class="filter-pills" aria-label="Network type">
+              <button type="button" class="chip selected" data-filter="All">
+                All types</button
+              ><button type="button" class="chip" data-filter="Mainnet">
+                Mainnet</button
+              ><button type="button" class="chip" data-filter="Testnet">
+                Testnet</button
+              ><button type="button" class="chip" data-filter="Unclassified">
+                Unclassified</button
+              ><button type="button" class="chip" data-filter="Deprecated">
+                Deprecated
+              </button>
+            </div>
+          </div>
+          <div class="filter-pills scope" aria-label="Configuration sources">
+            <button type="button" class="chip selected" data-scope="All">
+              All records</button
+            ><button type="button" class="chip" data-scope="documented">
+              Docs reviewed</button
+            ><button type="button" class="chip" data-scope="registry">
+              Community registry</button
+            ><button type="button" class="chip" data-scope="custom">
+              My networks
+            </button>
+          </div>
+          <p class="sub" id="networkCount" aria-live="polite"></p>
+          <div id="networkGrid" class="network-grid"></div>
+          <div class="page-controls">
+            <button id="prevPage" class="secondary" data-page-step="-1">
+              Previous</button
+            ><span id="pageInfo"></span
+            ><button id="nextPage" class="secondary" data-page-step="1">
+              Next
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="page" id="native" hidden>
+        <div class="network-title">
+          <div class="eyebrow">Beyond EVM</div>
+          <h1>
+            Native detective.<span class="script"
+              >Different chains, different evidence.</span
+            >
+          </h1>
+          <p>
+            Solana and Bitcoin use their own read-only transaction adapters.
+            Seven public network environments are configured, including test
+            networks. They do not use the EVM decoder.
+          </p>
+        </div>
+        <div class="panel">
+          <h2>Inspect a native transaction</h2>
+          <p class="sub">
+            Choose Solana or Bitcoin, then paste a public wallet address,
+            transaction ID, or supported explorer link. No wallet connection
+            needed.
+          </p>
+          <form id="nativeLookup" class="inputrow">
+            <div class="field">
+              <label for="nativeNetwork">Network</label
+              ><select id="nativeNetwork"></select>
+            </div>
+            <div class="field">
+              <label for="nativeHash" id="nativeLabel"
+                >Transaction signature</label
+              ><input
+                id="nativeHash"
+                required
+                spellcheck="false"
+                autocomplete="off"
+              />
+            </div>
+            <button type="submit" class="action" id="nativeSubmit">
+              Search
+            </button>
+          </form>
+          <div class="explorer-actions native-explorer-actions">
+            <a
+              class="secondary explorer-button"
+              id="nativeOpenExplorer"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Open network explorer</a
+            ><a
+              class="secondary explorer-button"
+              id="nativeCheckExplorer"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+              >View transaction in explorer</a
+            >
+          </div>
+          <div id="solanaOptions" class="native-rpc-config" hidden>
+            <div class="field">
+              <label for="solanaProvider">SOLANA RPC PROVIDER</label
+              ><select id="solanaProvider"></select
+              ><a
+                href="https://solana.publicnode.com/"
+                target="_blank"
+                rel="noopener"
+                >Shared PublicNode endpoint documentation</a
+              >
+            </div>
+            <div class="field" id="solanaCustomField" hidden>
+              <label for="solanaCustomRPC">CUSTOM PUBLIC HTTPS RPC</label
+              ><input
+                id="solanaCustomRPC"
+                type="url"
+                placeholder="https://… (no key)"
+              />
+            </div>
+          </div>
+          <p class="notice" id="nativeProvider"></p>
+          <p class="message" id="nativeStatus" aria-live="polite"></p>
+          <p class="sub">
+            Source:
+            <a
+              href="https://solana.com/developers/docs/references/clusters"
+              target="_blank"
+              rel="noopener"
+              >Solana public RPC documentation</a
+            >
+            ·
+            <a
+              href="https://mempool.space/docs/api/rest"
+              target="_blank"
+              rel="noopener"
+              >Mempool Bitcoin REST API</a
+            >. Endpoints may rate-limit or block browser requests.
+          </p>
+        </div>
+        <div id="nativeRefreshPanel" class="refresh-strip" hidden>
+          <div><p class="sub" id="nativeLastChecked"></p></div>
+          <div class="refresh-actions">
+            <button class="secondary" id="nativeRefresh">Refresh now</button>
+          </div>
+        </div>
+        <section class="panel native-result" id="nativeResult" hidden></section>
+        <div class="learn-grid">
+          <article class="panel">
+            <h2>Solana</h2>
+            <p>
+              Confirm a signature, view slot, fees, program instructions and raw
+              transaction metadata per cluster.
+            </p>
+          </article>
+          <article class="panel">
+            <h2>Bitcoin</h2>
+            <p>
+              Inspect UTXO inputs and outputs, confirmation status, fee and
+              virtual size. No EVM or wallet assumptions.
+            </p>
+          </article>
+          <article class="panel">
+            <h2>Further ecosystems</h2>
+            <p>
+              Sui, Aptos, TON, Cosmos-native, NEAR, Tron and other non-EVM
+              chains require dedicated data adapters. EVM-compatible variants
+              may be available through the EVM registry. No unsupported decoder
+              is marked as live.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="page" id="notebook" hidden>
+        <h1>My Casebook<span class="script">Evidence worth keeping.</span></h1>
+        <p>
+          Saved examples, explicitly saved RPC snapshots, and notes stay in this
+          browser. A saved live receipt is a point-in-time snapshot, not
+          automatically refreshed.
+        </p>
+        <div class="panel">
+          <h2>Saved investigations</h2>
+          <p class="sub">
+            Reopen a case, compare evidence, or remove it from your local
+            notebook.
+          </p>
+          <div id="savedList" class="saved-list"></div>
+        </div>
+      </section>
+      <section class="page" id="learn" hidden>
+        <h1>
+          Detective Field Guide<span class="script"
+            >Learn to read the ledger.</span
+          >
+        </h1>
+        <div class="learn-grid">
+          <article class="panel">
+            <h2>01 · Status</h2>
+            <p>
+              Success means execution did not revert. A failed transaction can
+              still cost gas.
+            </p>
+          </article>
+          <article class="panel">
+            <h2>02 · Value & tokens</h2>
+            <p>
+              Native currency can move through transaction value. Token movement
+              is usually recorded in a contract event log; it need not match
+              native value.
+            </p>
+          </article>
+          <article class="panel">
+            <h2>03 · Approval</h2>
+            <p>
+              A token approval gives a spender an allowance. It is not a
+              transfer by itself, and a large allowance can create future
+              exposure.
+            </p>
+          </article>
+          <article class="panel">
+            <h2>04 · Gas fee</h2>
+            <p>
+              Execution fee equals gas used × effective gas price. Some Layer 2
+              networks can have additional data fees.
+            </p>
+          </article>
+          <article class="panel">
+            <h2>05 · Verify context</h2>
+            <p>
+              Verify the chain, recipient and contract from official sources.
+              Never enter private keys or seed words into a transaction viewer.
+            </p>
+          </article>
+          <article class="panel">
+            <h2>06 · Keep investigating</h2>
+            <p>
+              Explore blockchain fundamentals and practice exercises in Timtamz
+              Network Guide.
+            </p>
+            <a
+              href="https://timtamz-network.vercel.app/"
+              target="_blank"
+              rel="noopener"
+              >Network Guide ↗</a
+            >
+          </article>
+        </div>
+      </section>
+      <footer>
+        <span>Timtamz • Explore, investigate, learn.</span
+        ><span
+          >Read-only blockchain research ·
+          <a href="https://timtamz.vercel.app/" target="_blank" rel="noopener"
+            >Timtamz notebook</a
+          ></span
+        >
+      </footer>
+    </main>
+    <div id="toast" hidden role="status"></div>
+    <script type="module" src="detective-app.mjs"></script>
+    <script type="module" src="native-ui.mjs"></script>
+  </body>
+</html>
