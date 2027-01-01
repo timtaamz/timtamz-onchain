@@ -1,0 +1,13 @@
+{
+  "name": "timtamz-onchain-detective",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A read-only notebook for inspecting public blockchain transactions and addresses.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/verify.mjs",
+    "test": "node --test",
+    "start": "node scripts/serve.mjs"
+  }
+}
