@@ -187,4 +187,4 @@ Original Timtamz character artwork and branding belong to their owner. The anima
 - The bundled [Ethereum Lists registry](https://github.com/ethereum-lists/chains) retains its [MIT notice](./dist/CHAIN-REGISTRY-LICENSE.txt).
 - [Nunito](./dist/Nunito-LICENSE.txt) and [Caveat](./dist/Caveat-LICENSE.txt) are included under their respective SIL Open Font License notices.
 
-No project-wide open-source license is asserted.
+This project is licensed under the [MIT License](LICENSE). Third-party notices above still apply.
