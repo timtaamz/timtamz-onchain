@@ -8,9 +8,9 @@ Why did a transaction fail? Where did the assets move? What does a token approva
 
 Timtamz Onchain Detective is a read-only blockchain investigation notebook for exploring public transactions and addresses. Inspect real blockchain data, try a fictional case, and keep your observations in a personal casebook. No account, wallet connection, signature, approval, or transfer is required.
 
-[**Open Timtamz Onchain Detective**](https://timtamz-onchain.vercel.app) · [Start investigating](#start-investigating) · [Features](#features) · [Network coverage](#network-coverage) · [Privacy](#privacy-and-safety) · [Maintenance](#maintenance)
+[**Open Timtamz Onchain Detective**](https://timtamz-onchain.vercel.app) · [2. Start investigating](#2-start-investigating) · [3. Features](#3-features) · [4. Network coverage](#4-network-coverage) · [6. Privacy](#6-privacy-and-safety) · [9. Maintenance](#9-maintenance)
 
-## At a glance
+## 1. At a glance
 
 | | |
 | --- | --- |
@@ -23,7 +23,7 @@ Timtamz Onchain Detective is a read-only blockchain investigation notebook for e
 | My Casebook | EVM transaction notes saved in the browser, with JSON and Markdown exports |
 | Field Guide | Short explanations of transaction evidence, fees, approvals and verification |
 
-## Start investigating
+## 2. Start investigating
 
 1. Open [Timtamz Onchain Detective](https://timtamz-onchain.vercel.app) and choose the network you want to search.
 2. Paste a **public wallet or contract address**, transaction hash, or supported explorer link. Recognized explorer URLs select the corresponding configured network automatically; otherwise, choose the network yourself.
@@ -32,7 +32,7 @@ Timtamz Onchain Detective is a read-only blockchain investigation notebook for e
 
 Live search is the opening view. If you are learning rather than checking a real transaction, select **Try practice cases**, choose a network, then open one of the clearly marked fictional examples. Raw Solana and Bitcoin identifiers have their own **Native chains** view; supported native explorer URLs also work from the main search.
 
-## Features
+## 3. Features
 
 ### Address overview
 
@@ -84,7 +84,7 @@ Save EVM transaction observations and evidence snapshots in My Casebook, reopen 
 
 The Field Guide explains receipt status, native value and token events, approvals, gas fees, and why evidence must be verified in context. It complements the beginner lessons and simulations in [Timtamz Network Guide](https://timtamz-network.vercel.app).
 
-## Network coverage
+## 4. Network coverage
 
 ### Configured EVM presets
 
@@ -127,7 +127,7 @@ A registry record is not a verified, ready-to-use RPC. Community entries may be 
 
 These are distinct adapters rather than EVM networks. Other non-EVM families are outside the current coverage.
 
-## Page guide
+## 5. Page guide
 
 | Page | Purpose |
 | --- | --- |
@@ -137,7 +137,7 @@ These are distinct adapters rather than EVM networks. Other non-EVM families are
 | My Casebook | Revisit locally saved EVM transaction observations |
 | Field Guide | Learn what the evidence does and does not tell you |
 
-## Privacy and safety
+## 6. Privacy and safety
 
 - **Read-only.** The RPC allowlists permit public data reads, not signing, approvals, fund transfers or wallet connection. No API key, password or recovery phrase is requested. Never paste a private key, even if it looks like a transaction hash.
 - **Provider visibility.** During a live lookup the selected public RPC or explorer API receives the public identifier and may see your IP address. Public endpoints may rate-limit, block browser requests or return incomplete historical data.
@@ -146,11 +146,11 @@ These are distinct adapters rather than EVM networks. Other non-EVM families are
 - **Performance safeguards.** Per-tab request budgets limit each provider origin to 36 requests per minute and three concurrent requests. Response sizes are bounded, evidence is paginated, cache requests are deduplicated, and receipt refresh intervals adapt to the case. These are not shared cross-user capacity guarantees.
 - **Evidence, not an audit.** A reported balance, status, event or selector is a point-in-time provider response. None proves real-world identity, ownership, legitimacy or contract safety.
 
-## Verification
+## 7. Verification
 
 The repository includes dependency-free Node regression tests for the registry, EVM and native reads, address lookups, explorer links, rendering safety, request bounds and cache behavior. See the [audit notes](./docs/AUDIT.md) for the recorded checks and their limitations.
 
-## Repository guide
+## 8. Repository guide
 
 | Path | Responsibility |
 | --- | --- |
@@ -168,7 +168,7 @@ The repository includes dependency-free Node regression tests for the registry, 
 | [tests/](./tests/) · [scripts/verify.mjs](./scripts/verify.mjs) | Regression tests and static asset/reference verification |
 | [docs/AUDIT.md](./docs/AUDIT.md) | Recorded audit findings and release limitations |
 
-## Maintenance
+## 9. Maintenance
 
 - **Update a preset.** Check official network documentation before editing `dist/detective-app.mjs`. Preserve the chain ID, network type, public endpoint, explorer, currency, source and review date.
 - **Refresh the catalog.** Keep the bundled snapshot and its ten parts consistent with the community registry. Preserve the original MIT notice and treat deprecated or unsupported records as reference-only.
@@ -176,11 +176,11 @@ The repository includes dependency-free Node regression tests for the registry, 
 - **Update practice or education.** Keep examples fictional, label them clearly, and do not infer missing onchain data or imply audit results.
 - **Review changes.** Check search, network selection, casebook persistence, error states and narrow/wide layout. Report reproducible issues with public or fictional sample data, never a private key.
 
-## More from Timtamz
+## 10. More from Timtamz
 
 [Website](https://timtamz.vercel.app) · [Journal](https://timtamz-journal.vercel.app) · [Network Guide](https://timtamz-network.vercel.app) · [DevTools](https://timtaamz-devtools.vercel.app/) · [Mint Notes](https://timtamz-mint.vercel.app) · [GitHub profile](https://github.com/timtaamz)
 
-## Artwork and credits
+## 11. Artwork and credits
 
 Original Timtamz character artwork and branding belong to their owner. The animated notebook hero is part of the Timtamz project identity.
 
