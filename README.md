@@ -1,4 +1,7 @@
-<img src="assets/notebook.svg?v=2" alt="Timtamz Onchain" width="100%">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/timtamz-onchain.png">
+  <img src="./assets/timtamz-onchain-lite.webp" width="100%" alt="Timtamz">
+</picture>
 
 # Timtamz Onchain Detective
 
