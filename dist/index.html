@@ -30,8 +30,8 @@
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" href="clear.png" type="image/png"><link rel="apple-touch-icon" href="clear.png">
     <link rel="stylesheet" href="detective.css" />
-  <link rel="stylesheet" href="sage.css"></head>
-  <body>
+  <link rel="stylesheet" href="sage.css"><link rel="icon" href="/favicon.ico?v=portrait7" sizes="16x16 32x32 48x48 64x64"><link rel="icon" href="/avatar.png?v=portrait7" type="image/png" sizes="256x256"><link rel="apple-touch-icon" href="/apple.png?v=portrait7"><meta name="theme-color" content="#f7f2e6"><link rel="stylesheet" href="/folio.css"><script defer src="/folio.js"></script></head>
+  <body data-book="onchain">
     <header>
       <div class="top">
         <div class="brand">
@@ -62,7 +62,7 @@
         <section class="panel investigation-start">
           <div class="search-title">
             <div>
-              <h2>Search blockchain</h2>
+              <h2>Look up an address or transaction</h2>
               <p class="sub">
                 Paste a wallet or contract address, transaction hash, or
                 explorer link. No wallet connection needed.
@@ -94,7 +94,7 @@
               <label for="network" class="step-label"><b>1</b> Network</label
               ><select id="network"></select>
               <p class="sub network-explain">
-                Optional. Leave on Auto-detect, or choose the chain you want to search.
+                Choose the chain you want to search.
               </p>
               <div class="network-shortcuts">
                 <button type="button" class="browse-link" data-page="networks">
@@ -136,13 +136,9 @@
                 /><button class="action" type="submit">Search</button>
               </div>
               <p id="hashHelp" class="sub">
-                Paste an address, Tx Hash, or explorer URL. Auto-detect reads explorer links, Solana and Bitcoin addresses, and probes mainnets for a transaction hash. Never enter private keys.
-              </p>
-              <div class="examples" aria-label="Example searches">
-                <button type="button" class="chip" data-example="0x0000000000000000000000000000000000000000">Try a burn address</button>
-                <button type="button" class="chip" data-example="0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045">Try Vitalik's address</button>
-              </div>
-              <div id="searchHistory" class="examples" aria-label="Recent searches" hidden></div>
+                Paste an address, Tx Hash, or explorer URL. Supported URLs
+                select the network automatically. Never enter private keys.
+              </p><div class="examples" aria-label="Example searches"><button type="button" class="chip" data-example="0x0000000000000000000000000000000000000000">Try a burn address</button><button type="button" class="chip" data-example="0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045">Try Vitalik's address</button></div><div id="searchHistory" class="examples" aria-label="Recent searches" hidden></div>
               <div class="explorer-actions">
                 <a
                   class="secondary explorer-button"
@@ -182,11 +178,11 @@
         <div class="hero">
           <div>
             <div class="eyebrow hero-tag">
-              <span class="dot"></span> The onchain field notebook
+              <span class="dot"></span> 05 · Onchain field notes
             </div>
             <h1>
-              Every transaction tells a story.<span class="script"
-                >Find out what really happened.</span
+              Follow the transfer.<span class="script"
+                >Read the receipt.</span
               >
             </h1>
             <p>
@@ -248,8 +244,8 @@
                   </g>
                 </svg>
                 <img
-                  src="tim.webp"
-                  alt="Timtamz in a sage jacket"
+                  src="/timtamz.webp"
+                  alt="Timtamz in a black jacket"
                 />
                 <div class="dossier-index" aria-hidden="true">
                   <span>TX</span><span class="dossier-line"></span
