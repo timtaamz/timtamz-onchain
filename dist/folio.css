@@ -205,3 +205,8 @@ html:not(.paused) :is(.library nav a,[data-tool],.project,.post,.network-card,.f
 .library header .home-link{padding:8px;font-size:12px}
 }
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root){animation-duration:.14s}::view-transition-new(root){animation:leafIn .24s ease-out}}
+
+[data-book=onchain] :is(#networkCount,#addressResult,#result,#customNetwork){scroll-margin-top:55px}
+[data-book=onchain] :is(.saved-row button,.network-card,.native-result,.detail,.tabs,.saved-row,.panel){min-width:0;overflow-wrap:anywhere}
+[data-book=onchain] :is(#nativeStatus,#message,#customMessage):not(:empty){padding:10px 12px;border-left:3px solid #bb7639;background:#fff1d4;line-height:1.5}
+[data-book=onchain] .page[hidden]{display:none!important}

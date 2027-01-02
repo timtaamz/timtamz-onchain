@@ -150,6 +150,7 @@ $("#nativeNetwork").addEventListener("change", change);
 $("#solanaProvider").addEventListener("change", updateProvider);
 $("#solanaCustomRPC").addEventListener("input", updateProvider);
 $("#nativeHash").addEventListener("input", () => {
+  $("#nativeStatus").textContent = "";
   const parsed = parseNativeExplorerLink($("#nativeHash").value.trim());
   if (parsed) {
     if (current().id !== parsed.network.id) {
@@ -177,7 +178,9 @@ async function run(query, poll = false) {
   $("#nativeSubmit").textContent = "Reading endpoint…";
   $("#nativeStatus").textContent = poll
     ? ""
-    : "Looking up public transaction data…";
+    : query.kind === "address"
+      ? "Looking up public address data…"
+      : "Looking up public transaction data…";
   try {
     if (query.kind === "address") {
       const c = await lookupNativeAddress(
@@ -256,9 +259,9 @@ $("#nativeLookup").addEventListener("submit", (e) => {
 $("#nativeRefresh").addEventListener("click", () => {
   if (lastQuery) run(lastQuery);
 });
-document.addEventListener("click", (e) => {
-  const b = e.target.closest("button[data-page]");
-  if (b && b.dataset.page !== "native") {
+document.addEventListener("detective:page", (e) => {
+  if (e.detail !== "native") {
+    $("#nativeStatus").textContent = "";
     stop();
     lastQuery = null;
     $("#nativeResult").hidden = true;
@@ -281,7 +284,11 @@ function render(c) {
     "</span><h2>" +
     escape(c.type) +
     ' transaction evidence</h2></div><span class="badge ' +
-    (c.status.includes("failed") ? "red" : "green") +
+    (/failed|revert/i.test(c.status)
+      ? "red"
+      : /pending|unconfirmed|unknown/i.test(c.status)
+        ? "gold"
+        : "green") +
     '">' +
     escape(c.status) +
     '</span></div><p class="sub">Source ' +
